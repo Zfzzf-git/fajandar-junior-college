@@ -32,25 +32,25 @@ var EDUCATIONAL_VIDEOS = [
         stream: "Arts",
         subject: "History",
         class: "XII",
-        teacherName: "",
-        videoTitle: "",
-        youtubeUrl: ""
+        teacherName: "Syed Aslam Ahmed",
+        videoTitle: "11th POLITICAL SCIENCE -Urdu/ Hindi. 3.2 History of Equality",
+        youtubeUrl: "https://youtu.be/vOrWdPTgnzk?si=iAiecoja4SgdcFaJ"
     },
     {
         stream: "Arts",
         subject: "Economics",
         class: "XII",
-        teacherName: "",
-        videoTitle: "",
-        youtubeUrl: ""
+        teacherName: "Syed Aslam Ahmed",
+        videoTitle: "XII Economics- 1.3 Features of Micro Economics -Urdu/Hindi",
+        youtubeUrl: "https://youtu.be/YF09jOn218I?si=usQrKv1aS0y4wL08"
     },
     {
         stream: "Arts",
         subject: "Political Science",
         class: "XII",
-        teacherName: "",
-        videoTitle: "",
-        youtubeUrl: ""
+        teacherName: "Syed Aslam Ahmed",
+        videoTitle: "XII Political Science| Chap - 1.1 The World Since 1991|سرد جنگ کے بعد کی ترقی کا جایزہ | Urdu/Hind",
+        youtubeUrl: "https://youtu.be/NkF7S-mDjy8?si=e-yuYMyj3ekrQTk6"
     },
     {
         stream: "Arts",
@@ -72,9 +72,9 @@ var EDUCATIONAL_VIDEOS = [
         stream: "Arts",
         subject: "Sociology",
         class: "XII",
-        teacherName: "",
-        videoTitle: "",
-        youtubeUrl: ""
+        teacherName: "Syed Aslam Ahmed",
+        videoTitle: "XII SOCIOLOGY - 1•12 | Colonial Period (part - I )نوآبادیاتی دور",
+        youtubeUrl: "https://youtu.be/GhvdJEoU2Fs?si=A3q1sP4XI1UvB-Tt"
     },
 
     // =========================================================================
