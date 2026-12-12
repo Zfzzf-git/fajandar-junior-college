@@ -209,16 +209,37 @@ document.addEventListener('DOMContentLoaded', function () {
         const faqItems = document.querySelectorAll('.faq-item');
         if (!faqItems.length) return;
 
-        faqItems.forEach(function (details) {
-            const summary = details.querySelector('summary');
+        faqItems.forEach(function (item, index) {
+            // Support button-based FAQ structure (help.html)
+            const questionBtn = item.querySelector('.faq-question-btn');
+            const answerPanel = item.querySelector('.faq-answer-panel');
+            if (questionBtn && answerPanel) {
+                const panelId = answerPanel.id || ('faq-answer-panel-' + (index + 1));
+                answerPanel.id = panelId;
+                questionBtn.setAttribute('aria-controls', panelId);
+
+                const startOpen = item.classList.contains('is-open');
+                questionBtn.setAttribute('aria-expanded', startOpen ? 'true' : 'false');
+                answerPanel.hidden = !startOpen;
+                answerPanel.style.display = startOpen ? '' : 'none';
+
+                questionBtn.addEventListener('click', function () {
+                    const willOpen = !item.classList.contains('is-open');
+                    item.classList.toggle('is-open', willOpen);
+                    questionBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+                    answerPanel.hidden = !willOpen;
+                    answerPanel.style.display = willOpen ? '' : 'none';
+                });
+                return;
+            }
+
+            // Fallback support for <details><summary> structure
+            const summary = item.querySelector('summary');
             if (!summary) return;
-
-            // Accessibility attributes
             summary.setAttribute('role', 'button');
-            summary.setAttribute('aria-expanded', details.hasAttribute('open') ? 'true' : 'false');
-
-            details.addEventListener('toggle', function () {
-                summary.setAttribute('aria-expanded', details.open ? 'true' : 'false');
+            summary.setAttribute('aria-expanded', item.hasAttribute('open') ? 'true' : 'false');
+            item.addEventListener('toggle', function () {
+                summary.setAttribute('aria-expanded', item.open ? 'true' : 'false');
             });
         });
     }
@@ -313,7 +334,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // 7. CLIENT-SIDE CONTACT FORM VALIDATION (contact.html)
     // =========================================================================
     function initContactFormValidation() {
-        const form = document.getElementById('college-inquiry-form');
+        const form = document.getElementById('contact-form') || document.getElementById('college-inquiry-form');
         if (!form) return;
 
         // Container for user feedback messages
@@ -330,76 +351,55 @@ document.addEventListener('DOMContentLoaded', function () {
         form.addEventListener('submit', function (e) {
             e.preventDefault();
 
-            const nameInput = document.getElementById('applicant-name');
-            const phoneInput = document.getElementById('applicant-phone');
-            const emailInput = document.getElementById('applicant-email');
-            const locationInput = document.getElementById('applicant-location');
-            const streamInput = document.getElementById('inquiry-stream');
-            const typeInput = document.getElementById('inquiry-type');
-            const messageInput = document.getElementById('inquiry-message');
+            const nameInput = document.getElementById('contact-name') || document.getElementById('applicant-name');
+            const emailInput = document.getElementById('contact-email') || document.getElementById('applicant-email');
+            const subjectInput = document.getElementById('contact-subject');
+            const messageInput = document.getElementById('contact-message') || document.getElementById('inquiry-message');
 
             const errors = [];
 
             // Name validation
             if (!nameInput || !nameInput.value.trim() || nameInput.value.trim().length < 3) {
-                errors.push('Please enter a valid applicant or parent full name (at least 3 characters).');
+                errors.push('Please enter your name (at least 3 characters).');
             }
 
-            // Phone validation (10 digits)
-            const phoneVal = phoneInput ? phoneInput.value.trim().replace(/[\s-]/g, '') : '';
-            const phoneRegex = /^[0-9]{10}$/;
-            if (!phoneInput || !phoneRegex.test(phoneVal)) {
-                errors.push('Please enter a valid 10-digit mobile contact number.');
+            // Email validation (required for #contact-form)
+            const emailVal = emailInput ? emailInput.value.trim() : '';
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailInput || !emailVal || !emailRegex.test(emailVal)) {
+                errors.push('Please enter a valid email address.');
             }
 
-            // Email validation (optional but validated if provided)
-            if (emailInput && emailInput.value.trim() !== '') {
-                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-                if (!emailRegex.test(emailInput.value.trim())) {
-                    errors.push('Please enter a valid email address or leave the field blank.');
-                }
-            }
-
-            // Location validation
-            if (!locationInput || !locationInput.value.trim()) {
-                errors.push('Please provide your residential town or village.');
-            }
-
-            // Stream selection
-            if (!streamInput || !streamInput.value) {
-                errors.push('Please select the academic stream of interest (Arts, Commerce, Science, or General).');
-            }
-
-            // Inquiry type
-            if (!typeInput || !typeInput.value) {
-                errors.push('Please select the nature of your inquiry.');
+            // Subject validation
+            if (subjectInput && (!subjectInput.value.trim() || subjectInput.value.trim().length < 3)) {
+                errors.push('Please enter a subject (at least 3 characters).');
             }
 
             // Message validation
             if (!messageInput || !messageInput.value.trim() || messageInput.value.trim().length < 8) {
-                errors.push('Please write your specific inquiry or question (at least 8 characters).');
+                errors.push('Please write your message (at least 8 characters).');
             }
 
             // Display feedback
             if (errors.length > 0) {
                 feedbackContainer.className = 'form-feedback-container error-state';
                 feedbackContainer.innerHTML = `
-                    <div class="feedback-box error">
-                        <h4>Please complete the required fields:</h4>
-                        <ul>
-                            ${errors.map(err => `<li>${err}</li>`).join('')}
+                    <div class="feedback-box error" style="margin-bottom: 1.25rem; padding: 1rem 1.15rem; border-radius: var(--radius-md, 10px); background: rgba(185, 28, 28, 0.08); border: 1px solid rgba(185, 28, 28, 0.28); color: #7f1d1d;">
+                        <h4 style="margin: 0 0 0.45rem 0; font-size: 0.96rem;">Please complete the required fields:</h4>
+                        <ul style="margin: 0; padding-left: 1.25rem; font-size: 0.88rem; line-height: 1.6;">
+                            ${errors.map(err => `<li>${escapeHtml(err)}</li>`).join('')}
                         </ul>
                     </div>
                 `;
                 feedbackContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             } else {
-                // Successful front-end verification (strictly demo mode, no backend claimed)
+                const subjectSummary = subjectInput ? ` regarding <em>${escapeHtml(subjectInput.value.trim())}</em>` : '';
                 feedbackContainer.className = 'form-feedback-container success-state';
                 feedbackContainer.innerHTML = `
-                    <div class="feedback-box success">
-                        <h4>Inquiry Verified (Demo Presentation)</h4>
-                        <p>Thank you, <strong>${escapeHtml(nameInput.value.trim())}</strong>. Your inquiry details for <em>${escapeHtml(streamInput.options[streamInput.selectedIndex].text)}</em> have been validated successfully.</p>
-                        <p><small><em>Notice: This form operates in client-side demonstration mode for the College Science Exhibition. No data is transmitted or permanently recorded.</em></small></p>
+                    <div class="feedback-box success" style="margin-bottom: 1.25rem; padding: 1rem 1.15rem; border-radius: var(--radius-md, 10px); background: rgba(21, 128, 61, 0.08); border: 1px solid rgba(21, 128, 61, 0.28); color: #14532d;">
+                        <h4 style="margin: 0 0 0.45rem 0; font-size: 0.96rem;">Details Validated (Submission Not Configured)</h4>
+                        <p style="margin: 0 0 0.4rem 0; font-size: 0.9rem; line-height: 1.55;">Thank you, <strong>${escapeHtml(nameInput.value.trim())}</strong>. Your message${subjectSummary} passed client-side validation.</p>
+                        <p style="margin: 0; font-size: 0.82rem; line-height: 1.5;"><em>Notice: Online form submission is not configured on this static website, so no data was transmitted or saved. Please reach out directly using the college contact details.</em></p>
                     </div>
                 `;
                 form.reset();

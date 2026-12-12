@@ -1,0 +1,7 @@
+# Private local-only CMS & backup exclusions (keep data/*.js tracked)
+/admin/
+/admin-server.js
+/START_ADMIN.bat
+/data/backups/
+*.tmp.*
+*.log
