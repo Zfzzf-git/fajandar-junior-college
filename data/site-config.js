@@ -6,7 +6,7 @@
 
 window.FAJANDAR_SITE_CONFIG = {
     "institution": {
-        "shortTitle": "FAJANDAR ",
+        "shortTitle": "HEADING-01",
         "subtitle": "JUNIOR COLLEGE, VAHOOR",
         "fullName": "FAJANDAR JUNIOR COLLEGE, VAHOOR",
         "displayTitle": "Fajandar Junior College"
