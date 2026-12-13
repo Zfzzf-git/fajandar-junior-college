@@ -100,9 +100,9 @@ var EDUCATIONAL_VIDEOS = [
         "stream": "Commerce",
         "subject": "Information Technology",
         "class": "XII",
-        "teacherName": "",
-        "videoTitle": "",
-        "youtubeUrl": ""
+        "teacherName": "Majid Pathan",
+        "videoTitle": " Information Of Technology Class 11th || Chapter 1 || Basics of information Technology || Part 1",
+        "youtubeUrl": "https://youtu.be/PGFrHw2fM0o?si=7zUm0OzSksu340hw"
     },
     {
         "stream": "Science",
@@ -116,9 +116,9 @@ var EDUCATIONAL_VIDEOS = [
         "stream": "Science",
         "subject": "Information Technology",
         "class": "XII",
-        "teacherName": "",
-        "videoTitle": "",
-        "youtubeUrl": ""
+        "teacherName": "Majid Pathan",
+        "videoTitle": "Class 11th SOP 1 || Information Technology || Impressive Web Designing || Skill Oriented Practical",
+        "youtubeUrl": "https://youtu.be/NgI-ga7i0Zw?si=7TFKEI3RhgL8yNbe"
     },
     {
         "stream": "Science",
@@ -148,8 +148,8 @@ var EDUCATIONAL_VIDEOS = [
         "stream": "Science",
         "subject": "Chemistry",
         "class": "XII",
-        "teacherName": "",
-        "videoTitle": "",
-        "youtubeUrl": ""
+        "teacherName": "Syed Tanzeel",
+        "videoTitle": " Alcohol Phenol & Ether Lecture no.1 XII",
+        "youtubeUrl": "https://youtu.be/wJgBp6KU1uo?si=Tnrm4pt_uG4oezN1"
     }
 ];
