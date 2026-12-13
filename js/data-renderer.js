@@ -599,6 +599,62 @@
     // 4. HOMEPAGE (index.html)
     // -------------------------------------------------------------------------
 
+    const HOME_STREAM_THUMBS = {
+        book: { src: 'assets/images/hero-stream-arts.jpg', alt: 'Books representing the Arts Stream' },
+        chart: { src: 'assets/images/hero-stream-commerce.jpg', alt: 'Financial charts and calculator representing the Commerce Stream' },
+        flask: { src: 'assets/images/hero-stream-science.jpg', alt: 'Laboratory flasks representing the Science Stream' }
+    };
+
+    const HOME_FEATURE_PHOTOS = {
+        'graduation-cap': { src: 'assets/images/feature-quality-education.jpg', alt: 'Graduation cap and books representing Quality Education' },
+        users: { src: 'assets/images/feature-experienced-faculty.jpg', alt: 'Teacher and students representing Experienced Faculty' },
+        layout: { src: 'assets/images/feature-modern-facilities.jpg', alt: 'College building representing Modern Facilities' },
+        shield: { src: 'assets/images/feature-safe-supportive.jpg', alt: 'Student safety shield representing Safe and Supportive environment' }
+    };
+
+    const HOME_STREAM_CARD_PHOTOS = {
+        'arts-stream': { src: 'assets/images/stream-arts.jpg', alt: 'Books and library shelves representing the Arts Stream' },
+        'commerce-stream': { src: 'assets/images/stream-commerce.jpg', alt: 'Financial charts and calculator representing the Commerce Stream' },
+        'science-stream': { src: 'assets/images/stream-science.jpg', alt: 'Laboratory equipment and microscope representing the Science Stream' }
+    };
+
+    const HOME_FACILITY_PHOTOS = {
+        classrooms: { src: 'assets/images/facility-classrooms.jpg', alt: 'Spacious Classrooms at Fajandar Junior College' },
+        'science-labs': { src: 'assets/images/facility-science-labs.jpg', alt: 'Science Laboratories with practical apparatus' },
+        library: { src: 'assets/images/facility-library.jpg', alt: 'College Library bookshelves and reading space' },
+        computer: { src: 'assets/images/facility-computer.jpg', alt: 'Computer Facilities and digital learning lab' }
+    };
+
+    function createPhotoBox(wrapClass, imgClass, photoSpec) {
+        if (!photoSpec) return null;
+        const src = safeImgSrc(photoSpec.src);
+        if (!src) return null;
+        const wrap = el('div', wrapClass);
+        const img = el('img', imgClass);
+        img.setAttribute('src', src);
+        img.setAttribute('alt', photoSpec.alt || '');
+        wrap.appendChild(img);
+        return wrap;
+    }
+
+    const ABOUT_BANNER_PHOTO = {
+        src: 'assets/images/about-college-building.jpg',
+        alt: 'Fajandar Junior College, Vahoor campus building'
+    };
+
+    const ABOUT_PILLAR_PHOTOS = {
+        book: { src: 'assets/images/about-pillar-streams.jpg', alt: 'Books and library shelves representing Arts, Commerce and Science' },
+        'plus-circle': { src: 'assets/images/about-pillar-student-centric.jpg', alt: 'Students studying together in a student-centric approach' },
+        users: { src: 'assets/images/about-pillar-community.jpg', alt: 'Students planting trees together representing community focus' },
+        'graduation-cap': { src: 'assets/images/about-pillar-excellence.jpg', alt: 'Trophy and books representing academic excellence' }
+    };
+
+    const ABOUT_VISION_PHOTOS = {
+        vision: { src: 'assets/images/about-vision.jpg', alt: 'Scenic sunrise over hills representing Our Vision' },
+        mission: { src: 'assets/images/about-mission.jpg', alt: 'Dart hitting bullseye target representing Our Mission' },
+        objectives: { src: 'assets/images/about-objectives.jpg', alt: 'Wooden cubes with target, growth chart and graduation cap symbols representing Institutional Objectives' }
+    };
+
     function hydrateHomeHeroAndCta() {
         const pages = window.FAJANDAR_PAGES;
         if (!isObj(pages) || !isObj(pages.home)) return;
@@ -655,9 +711,18 @@
                         const a = el('a', 'hero-stream-item');
                         a.setAttribute('href', href);
 
-                        const iconBox = el('div', 'feature-icon-box');
-                        const svg = createSvgIcon(item.iconKey || 'book');
-                        if (svg) iconBox.appendChild(svg);
+                        const thumbSpec = hasText(item.image)
+                            ? { src: item.image, alt: item.imageAlt || (item.titlePrefix + ' ' + item.titleSuffix) }
+                            : HOME_STREAM_THUMBS[item.iconKey];
+                        const thumbNode = createPhotoBox('hero-stream-thumb', 'hero-stream-thumb-img', thumbSpec);
+                        if (thumbNode) {
+                            a.appendChild(thumbNode);
+                        } else {
+                            const iconBox = el('div', 'feature-icon-box');
+                            const svg = createSvgIcon(item.iconKey || 'book');
+                            if (svg) iconBox.appendChild(svg);
+                            a.appendChild(iconBox);
+                        }
 
                         const info = el('div', 'stream-item-info');
                         const h4 = el('h4');
@@ -666,7 +731,6 @@
                         info.appendChild(h4);
                         info.appendChild(el('span', '', item.subtitle));
 
-                        a.appendChild(iconBox);
                         a.appendChild(info);
                         return a;
                     }).filter(Boolean);
@@ -677,13 +741,21 @@
                     const pills = h.featurePills.map(function (pill) {
                         if (!hasText(pill.title) || !hasText(pill.description)) return null;
                         const card = el('div', 'feature-pill-card');
-                        const iconBox = el('div', 'feature-icon-box');
-                        const svg = createSvgIcon(pill.iconKey || 'graduation-cap');
-                        if (svg) iconBox.appendChild(svg);
+                        const photoSpec = hasText(pill.image)
+                            ? { src: pill.image, alt: pill.imageAlt || pill.title }
+                            : HOME_FEATURE_PHOTOS[pill.iconKey];
+                        const photoNode = createPhotoBox('feature-pill-thumb', 'feature-pill-thumb-img', photoSpec);
+                        if (photoNode) {
+                            card.appendChild(photoNode);
+                        } else {
+                            const iconBox = el('div', 'feature-icon-box');
+                            const svg = createSvgIcon(pill.iconKey || 'graduation-cap');
+                            if (svg) iconBox.appendChild(svg);
+                            card.appendChild(iconBox);
+                        }
                         const textWrap = el('div');
                         textWrap.appendChild(el('h3', '', pill.title));
                         textWrap.appendChild(el('p', '', pill.description));
-                        card.appendChild(iconBox);
                         card.appendChild(textWrap);
                         return card;
                     }).filter(Boolean);
@@ -837,6 +909,12 @@
             const article = el('article', 'glass-card');
             if (hasText(st.homeCardId)) article.id = st.homeCardId;
 
+            const streamPhotoSpec = hasText(st.homeImage)
+                ? { src: st.homeImage, alt: st.homeImageAlt || st.homeTitle }
+                : HOME_STREAM_CARD_PHOTOS[st.id];
+            const streamPhotoNode = createPhotoBox('stream-card-photo', 'stream-card-photo-img', streamPhotoSpec);
+            if (streamPhotoNode) article.appendChild(streamPhotoNode);
+
             article.appendChild(el('span', 'facility-tag ' + (st.badgeClass || ''), st.badgeLabel));
             article.appendChild(el('h3', '', st.homeTitle));
             article.appendChild(el('p', '', st.homeDescription));
@@ -868,8 +946,22 @@
     function buildFacilitySummaryCard(item, isHomePage) {
         const card = el('div', 'facility-card-item');
         const thumb = el('div', 'facility-thumb-banner');
-        const thumbSvg = createSvgIcon('facility-thumb-' + item.iconKey);
-        if (thumbSvg) thumb.appendChild(thumbSvg);
+        const homePhotoSpec = isHomePage
+            ? (hasText(item.homeImage)
+                ? { src: item.homeImage, alt: item.homeImageAlt || (item.homeTitle || item.title) }
+                : HOME_FACILITY_PHOTOS[item.iconKey])
+            : null;
+        const homePhotoSrc = homePhotoSpec ? safeImgSrc(homePhotoSpec.src) : '';
+        if (homePhotoSrc) {
+            thumb.classList.add('has-photo');
+            const thumbImg = el('img', 'facility-thumb-img');
+            thumbImg.setAttribute('src', homePhotoSrc);
+            thumbImg.setAttribute('alt', homePhotoSpec.alt || '');
+            thumb.appendChild(thumbImg);
+        } else {
+            const thumbSvg = createSvgIcon('facility-thumb-' + item.iconKey);
+            if (thumbSvg) thumb.appendChild(thumbSvg);
+        }
 
         const content = el('div', 'facility-card-content');
         const headerRow = el('div', 'facility-header-row');
@@ -964,6 +1056,20 @@
                 clearAndAppend(instCard, instNodes);
             }
 
+            const bannerVisual = overviewSec.querySelector('.about-banner-visual');
+            if (bannerVisual) {
+                const bannerSrc = safeImgSrc(inst.bannerImage || ABOUT_BANNER_PHOTO.src);
+                if (bannerSrc) {
+                    let bannerImg = bannerVisual.querySelector('.about-banner-photo');
+                    if (!bannerImg) {
+                        bannerImg = el('img', 'about-banner-photo');
+                        bannerVisual.insertBefore(bannerImg, bannerVisual.firstChild);
+                    }
+                    bannerImg.setAttribute('src', bannerSrc);
+                    bannerImg.setAttribute('alt', inst.bannerImageAlt || ABOUT_BANNER_PHOTO.alt);
+                }
+            }
+
             const bannerBadge = overviewSec.querySelector('.about-banner-visual .banner-badge');
             if (bannerBadge && hasText(inst.bannerBadge)) {
                 bannerBadge.textContent = inst.bannerBadge;
@@ -974,13 +1080,21 @@
                 const pillarNodes = about.pillars.map(function (p) {
                     if (!isObj(p) || !hasText(p.title) || !hasText(p.description)) return null;
                     const card = el('div', 'pillar-card');
-                    const iconBox = el('div', 'feature-icon-box');
-                    const svg = createSvgIcon(p.iconKey || 'book');
-                    if (svg) iconBox.appendChild(svg);
+                    const thumbSpec = safeImgSrc(p.image)
+                        ? { src: p.image, alt: p.imageAlt || p.title }
+                        : ABOUT_PILLAR_PHOTOS[p.iconKey];
+                    const thumbNode = createPhotoBox('pillar-thumb', 'pillar-thumb-img', thumbSpec);
+                    if (thumbNode) {
+                        card.appendChild(thumbNode);
+                    } else {
+                        const iconBox = el('div', 'feature-icon-box');
+                        const svg = createSvgIcon(p.iconKey || 'book');
+                        if (svg) iconBox.appendChild(svg);
+                        card.appendChild(iconBox);
+                    }
                     const textDiv = el('div');
                     textDiv.appendChild(el('h4', '', p.title));
                     textDiv.appendChild(el('p', '', p.description));
-                    card.appendChild(iconBox);
                     card.appendChild(textDiv);
                     return card;
                 }).filter(Boolean);
@@ -996,6 +1110,11 @@
                 const vmCards = vm.cards.map(function (cardData) {
                     if (!isObj(cardData) || !hasText(cardData.title)) return null;
                     const card = el('div', 'value-card');
+                    const photoSpec = safeImgSrc(cardData.image)
+                        ? { src: cardData.image, alt: cardData.imageAlt || cardData.title }
+                        : ABOUT_VISION_PHOTOS[cardData.id];
+                    const photoNode = createPhotoBox('value-card-photo', 'value-card-photo-img', photoSpec);
+                    if (photoNode) card.appendChild(photoNode);
                     const iconBox = el('div', 'feature-icon-box');
                     iconBox.style.marginBottom = '1.25rem';
                     const svg = createSvgIcon(cardData.iconKey || 'target');
@@ -1046,12 +1165,20 @@
                 row.style.alignItems = 'center';
                 row.style.flexWrap = 'wrap';
 
-                const avatar = el('div', 'staff-avatar-placeholder', pm.avatarInitial || 'P');
-                avatar.style.width = '90px';
-                avatar.style.height = '90px';
-                avatar.style.fontSize = '2rem';
-                avatar.style.flexShrink = '0';
-                avatar.style.marginBottom = '0';
+                const photoSrc = safeImgSrc(pm.photo || 'assets/images/about-principal-photo.png');
+                let avatar;
+                if (photoSrc) {
+                    avatar = el('img', 'principal-avatar-photo');
+                    avatar.setAttribute('src', photoSrc);
+                    avatar.setAttribute('alt', pm.photoAlt || 'Principal of Fajandar Junior College, Vahoor');
+                } else {
+                    avatar = el('div', 'staff-avatar-placeholder', pm.avatarInitial || 'P');
+                    avatar.style.width = '90px';
+                    avatar.style.height = '90px';
+                    avatar.style.fontSize = '2rem';
+                    avatar.style.flexShrink = '0';
+                    avatar.style.marginBottom = '0';
+                }
 
                 const body = el('div');
                 body.style.flex = '1';
@@ -1092,6 +1219,32 @@
     // 6. ACADEMICS PAGE (academics.html)
     // -------------------------------------------------------------------------
 
+    const ACADEMICS_OVERVIEW_PHOTOS = {
+        arts: {
+            src: 'assets/images/academics-overview-arts.jpg',
+            alt: 'Stack of History, Political Science, and Sociology textbooks beside an open book, notebook, and pen'
+        },
+        hsc: {
+            src: 'assets/images/academics-overview-hsc.jpg',
+            alt: 'Stacked HSC textbooks with study notes, pen stand, and tabletop globe'
+        }
+    };
+
+    const ACADEMICS_CURRICULUM_PHOTOS = {
+        'arts-stream': {
+            src: 'assets/images/academics-curriculum-arts.jpg',
+            alt: 'Open humanities book with reading glasses beside library bookshelves'
+        },
+        'commerce-stream': {
+            src: 'assets/images/academics-curriculum-commerce.jpg',
+            alt: 'Desktop calculator, financial chart sheets, pen, coffee mug, and laptop displaying bar graphs'
+        },
+        'science-stream': {
+            src: 'assets/images/academics-curriculum-science.jpg',
+            alt: 'Optical microscope beside Physics, Chemistry, and Biology textbooks, conical flask, and test tubes'
+        }
+    };
+
     function hydrateAcademicsPage() {
         const showcaseSec = document.querySelector('.academics-showcase-section');
         if (!showcaseSec) return;
@@ -1126,43 +1279,54 @@
 
                 if (hasText(fs.title) && hasText(fs.tag) && hasText(fs.description) && pHref && sHref) {
                     const leftCard = el('div', 'stream-primary-card');
+                    const artsPhotoSpec = hasText(fs.image)
+                        ? { src: fs.image, alt: fs.imageAlt || fs.title }
+                        : ACADEMICS_OVERVIEW_PHOTOS.arts;
+                    const artsBanner = createPhotoBox('stream-card-banner', 'stream-card-banner-img', artsPhotoSpec);
+                    if (artsBanner) leftCard.appendChild(artsBanner);
+
+                    const headerRow = el('div', 'stream-card-header-row');
                     const bigIcon = el('div', 'stream-big-icon');
                     const bookSvg = createSvgIcon('academics-stream-big');
                     if (bookSvg) bigIcon.appendChild(bookSvg);
-                    leftCard.appendChild(bigIcon);
-                    leftCard.appendChild(el('h3', '', fs.title));
-                    leftCard.appendChild(el('span', 'stream-discipline-tag', fs.tag));
+                    headerRow.appendChild(bigIcon);
+
+                    const titleGroup = el('div', 'stream-card-title-group');
+                    titleGroup.appendChild(el('h3', '', fs.title));
+                    titleGroup.appendChild(el('span', 'stream-discipline-tag', fs.tag));
+                    headerRow.appendChild(titleGroup);
+                    leftCard.appendChild(headerRow);
+
                     leftCard.appendChild(el('p', '', fs.description));
                     const actions = el('div', 'stream-actions');
                     const b1 = el('a', 'btn btn-primary', fs.primaryButton.label || 'View Subjects →');
                     b1.setAttribute('href', pHref);
-                    b1.style.fontSize = '0.88rem';
-                    b1.style.padding = '0.55rem 1.15rem';
                     const b2 = el('a', 'btn btn-secondary', fs.secondaryButton.label || 'Option Structure');
                     b2.setAttribute('href', sHref);
-                    b2.style.fontSize = '0.88rem';
-                    b2.style.padding = '0.55rem 1.15rem';
                     actions.appendChild(b1);
                     actions.appendChild(b2);
                     leftCard.appendChild(actions);
 
                     const midCard = el('div', 'stream-visual-frame');
-                    const midInner = el('div');
-                    midInner.style.textAlign = 'center';
-                    midInner.style.padding = '1.5rem';
+                    const hscPhotoSpec = hasText(sc.visualFrame.image)
+                        ? { src: sc.visualFrame.image, alt: sc.visualFrame.imageAlt || sc.visualFrame.title }
+                        : ACADEMICS_OVERVIEW_PHOTOS.hsc;
+                    const hscPhotoBox = createPhotoBox('stream-visual-photo', 'stream-visual-photo-img', hscPhotoSpec);
+                    if (hscPhotoBox) midCard.appendChild(hscPhotoBox);
+
+                    const midBody = el('div', 'stream-visual-body');
+                    const globeBadge = el('div', 'stream-visual-globe-badge');
                     const globeSvg = createSvgIcon('academics-globe');
-                    if (globeSvg) midInner.appendChild(globeSvg);
-                    const midH4 = el('h4', '', sc.visualFrame.title || 'Comprehensive HSC Curriculum');
-                    midH4.style.fontSize = '1.15rem';
-                    midH4.style.color = 'var(--color-heading)';
-                    midH4.style.marginBottom = '0.5rem';
-                    const midP = el('p', '', sc.visualFrame.subtitle || 'Maharashtra State Board Aligned');
-                    midP.style.fontSize = '0.85rem';
-                    midP.style.color = 'var(--color-text-muted)';
-                    midP.style.margin = '0';
-                    midInner.appendChild(midH4);
-                    midInner.appendChild(midP);
-                    midCard.appendChild(midInner);
+                    if (globeSvg) {
+                        globeSvg.setAttribute('width', '40');
+                        globeSvg.setAttribute('height', '40');
+                        globeSvg.style.margin = '0';
+                        globeBadge.appendChild(globeSvg);
+                    }
+                    midBody.appendChild(globeBadge);
+                    midBody.appendChild(el('h4', 'stream-visual-title', sc.visualFrame.title || 'Comprehensive HSC Curriculum'));
+                    midBody.appendChild(el('p', 'stream-visual-subtitle', sc.visualFrame.subtitle || 'Maharashtra State Board Aligned'));
+                    midCard.appendChild(midBody);
 
                     const rightCard = el('div', 'stream-highlights-card');
                     rightCard.appendChild(el('h4', '', sc.highlightsHeading || 'Key Highlights'));
@@ -1198,19 +1362,31 @@
                     validAll = false;
                     return;
                 }
-                const card = el('div', 'curriculum-card');
+                const photoSpec = hasText(st.curriculumImage)
+                    ? { src: st.curriculumImage, alt: st.curriculumImageAlt || st.curriculumTitle }
+                    : ACADEMICS_CURRICULUM_PHOTOS[st.id];
+                const photoFrame = createPhotoBox('curriculum-photo-frame', 'curriculum-photo-img', photoSpec);
+
+                const card = el('div', photoFrame ? 'curriculum-card curriculum-card-media' : 'curriculum-card');
                 card.id = st.id;
 
+                if (photoFrame) {
+                    const mediaCol = el('div', 'curriculum-media-col');
+                    mediaCol.appendChild(photoFrame);
+                    card.appendChild(mediaCol);
+                }
+
+                const contentCol = el('div', 'curriculum-content-col');
                 const hdr = el('header', 'section-header');
                 hdr.style.textAlign = 'left';
                 hdr.style.marginBottom = '1.5rem';
                 hdr.appendChild(el('span', 'facility-tag ' + (st.badgeClass || ''), st.badgeLabel || ''));
                 hdr.appendChild(el('h2', '', st.curriculumTitle));
-                card.appendChild(hdr);
+                contentCol.appendChild(hdr);
 
-                const descP = el('p', '', st.curriculumDescription);
+                const descP = el('p', 'curriculum-description', st.curriculumDescription);
                 descP.style.marginBottom = '1.5rem';
-                card.appendChild(descP);
+                contentCol.appendChild(descP);
 
                 const subGrid = el('div', 'subject-grid');
                 if (hasText(st.subjectsGridId)) subGrid.id = st.subjectsGridId;
@@ -1230,7 +1406,8 @@
                     subGrid.appendChild(box);
                 });
 
-                card.appendChild(subGrid);
+                contentCol.appendChild(subGrid);
+                card.appendChild(contentCol);
                 detailNodes.push(card);
             });
 

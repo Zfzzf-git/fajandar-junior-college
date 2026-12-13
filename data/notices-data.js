@@ -2,17 +2,6 @@
  * ============================================================================
  * FAJANDAR JUNIOR COLLEGE, VAHOOR — NOTICE BOARD DATA FILE
  * ============================================================================
- *
- * Powers the "Notice Board & Latest Updates" section on index.html.
- *
- * MANUAL EDITING GUIDE:
- * 1. Each notice inside "items" has: id, tag, title, date, description,
- *    linkLabel, linkUrl, openInNewTab.
- * 2. Leave description, linkLabel, and linkUrl as "" if not needed.
- * 3. Keep double quotes ("...") for keys and string values.
- *
- * NOTE: Also managed safely by the local Admin Dashboard (/admin/).
- * ============================================================================
  */
 
 window.FAJANDAR_NOTICES = {
@@ -33,7 +22,7 @@ window.FAJANDAR_NOTICES = {
             "id": "notice-2",
             "tag": "Academic Event",
             "title": "Annual College Science Exhibition Project Presentation",
-            "date": "[Date: To Be Added]",
+            "date": "28th December, 2026",
             "description": "",
             "linkLabel": "",
             "linkUrl": "",

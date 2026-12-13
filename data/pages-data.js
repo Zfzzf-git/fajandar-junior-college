@@ -2,21 +2,6 @@
  * ============================================================================
  * FAJANDAR JUNIOR COLLEGE, VAHOOR — PAGE CONTENT DATA FILE
  * ============================================================================
- *
- * Centralizes page-specific content for:
- * - index.html (Hero section, 4 feature pill cards, bottom CTA banner)
- * - about.html (Institution overview, 4 pillars, Vision/Mission/Objectives,
- *               Principal's desk message)
- * - campus.html (Campus highlights, transit guide, verified campus geo-location)
- * - contact.html (College address card, quick info boxes, inquiry form copy)
- *
- * MANUAL EDITING GUIDE:
- * 1. Keep double quotes ("...") for all keys and string values.
- * 2. Do not remove structural keys; edit text values inside quotes.
- * 3. Save the file and refresh the corresponding page in your browser.
- *
- * NOTE: Also managed safely by the local Admin Dashboard (/admin/).
- * ============================================================================
  */
 
 window.FAJANDAR_PAGES = {
@@ -112,8 +97,8 @@ window.FAJANDAR_PAGES = {
         "institution": {
             "title": "Our Institution",
             "paragraphs": [
-                "Fajandar Junior College, Vahoor, is situated in the scenic and culturally rich district of Raigad, Maharashtra. Established to serve the youth of Vahoor and neighboring regions, the college provides comprehensive Higher Secondary Certificate (HSC) education across Arts, Commerce, and Science streams.",
-                "Our educational framework emphasizes academic sincerity, character formation, moral discipline, and intellectual curiosity. We foster an inclusive atmosphere where every student receives equitable guidance regardless of background or choice of stream."
+                "We are proud to state that our institutions is a living example of communal harmony and secularism since students as well as teachers of different community work together as one. Our institution of famous for discipline and democratic manner of its functioning.",
+                "In fact it is only possible due to cooperation and staff members and same time would not have been so sound ifthe parents could not have health progressof the school."
             ],
             "buttonLabel": "Read More →",
             "buttonHref": "#vision-mission",
@@ -126,7 +111,7 @@ window.FAJANDAR_PAGES = {
                 "description": "Three major streams with dedicated academic curricula."
             },
             {
-                "iconKey": "plus-circle",
+                "iconKey": "graduation-cap",
                 "title": "Student-Centric Approach",
                 "description": "Holistic development, intellectual care and individual attention."
             },
@@ -136,7 +121,7 @@ window.FAJANDAR_PAGES = {
                 "description": "Serving Vahoor & nearby rural/suburban areas of Raigad."
             },
             {
-                "iconKey": "graduation-cap",
+                "iconKey": "plus-circle",
                 "title": "Academic Excellence",
                 "description": "Committed to quality education and board exam distinction."
             }
@@ -150,7 +135,7 @@ window.FAJANDAR_PAGES = {
                     "iconKey": "target",
                     "title": "Our Vision",
                     "placeholderTag": "[College Vision Statement — To Be Added]",
-                    "paragraph": "To emerge as a prominent center of educational learning in Raigad district that enlightens students with academic proficiency, ethical values, and social responsibility.",
+                    "paragraph": "With enriched imagination, rich ideas and lofty ideals We, alongwith our experienced, dedicated and committed staff, are busy having perfectly practical activity-based programmes to transform young kids into responsible and confident individuals to act as builders and architects of the nation in the days to come",
                     "bullets": []
                 },
                 {
@@ -158,12 +143,8 @@ window.FAJANDAR_PAGES = {
                     "iconKey": "shield",
                     "title": "Our Mission",
                     "placeholderTag": "[College Mission Statement — To Be Added]",
-                    "paragraph": "",
-                    "bullets": [
-                        "Provide accessible and high-standard education in Arts, Commerce, and Science.",
-                        "Foster critical reasoning and scientific temperament among youth.",
-                        "Equip learners with knowledge for higher studies and careers."
-                    ]
+                    "paragraph": "With the sole aim and well-defined practical ways and means, we have promissed to keep our endeavours and efforts to add a lot of healthy, responsible, productive, God- fearing and accountable individuals each year to contribute our mite to the society and the Nation.",
+                    "bullets": []
                 },
                 {
                     "id": "objectives",
@@ -182,9 +163,9 @@ window.FAJANDAR_PAGES = {
         "principalMessage": {
             "avatarInitial": "P",
             "tag": "Principal's Desk",
-            "name": "[Principal Name — To Be Added]",
-            "roleLine": "Principal, Fajandar Junior College, Vahoor • [Qualifications: To Be Added]",
-            "quotePlaceholder": "[Principal's Official Message — To Be Added]",
+            "name": "Fajandar Raheel Shamsuddin",
+            "roleLine": "Principal, Fajandar Junior College, Vahoor • B.Sc., B.Ed. • Mathematics / Science",
+            "quotePlaceholder": "",
             "quoteText": "Higher secondary education represents the pivotal juncture where ambitions crystallize into careers. At Fajandar Junior College, we are resolute in our mission to guide every learner in Arts, Commerce, and Science with equal care, uncompromising discipline, and genuine mentorship."
         }
     },

@@ -29,6 +29,8 @@ window.FAJANDAR_ACADEMICS = {
         "featuredStream": {
             "title": "Arts Stream",
             "tag": "Humanities & Social Sciences",
+            "image": "assets/images/academics-overview-arts.jpg",
+            "imageAlt": "Stack of History, Political Science, and Sociology textbooks beside an open book, notebook, and pen",
             "description": "The Arts stream cultivates critical thinking, literary appreciation, social awareness, and ethical perspectives. Students explore human culture, society, languages, and history under guided academic mentorship.",
             "primaryButton": {
                 "label": "View Subjects →",
@@ -41,7 +43,9 @@ window.FAJANDAR_ACADEMICS = {
         },
         "visualFrame": {
             "title": "Comprehensive HSC Curriculum",
-            "subtitle": "Maharashtra State Board Aligned"
+            "subtitle": "Maharashtra State Board Aligned",
+            "image": "assets/images/academics-overview-hsc.jpg",
+            "imageAlt": "Stacked HSC textbooks with study notes, pen stand, and tabletop globe"
         },
         "highlightsHeading": "Key Highlights",
         "highlights": [
@@ -75,6 +79,8 @@ window.FAJANDAR_ACADEMICS = {
             "homeStandards": "Class XI (FYJC) & Class XII (SYJC)",
             "homeCtaLabel": "Explore Arts Curriculum →",
             "curriculumTitle": "Arts Stream Curriculum (FYJC & SYJC)",
+            "curriculumImage": "assets/images/academics-curriculum-arts.jpg",
+            "curriculumImageAlt": "Open humanities book with reading glasses beside library bookshelves",
             "curriculumDescription": "The Arts stream provides students with an in-depth foundation in humanities, languages, and social disciplines. It develops literary flair, social analytical ability, and ethical reasoning.",
             "subjectsGridId": "arts-subjects",
             "subjectGroups": [
@@ -109,6 +115,8 @@ window.FAJANDAR_ACADEMICS = {
             "homeStandards": "Class XI (FYJC) & Class XII (SYJC)",
             "homeCtaLabel": "Explore Commerce Curriculum →",
             "curriculumTitle": "Commerce Stream Curriculum (FYJC & SYJC)",
+            "curriculumImage": "assets/images/academics-curriculum-commerce.jpg",
+            "curriculumImageAlt": "Desktop calculator, financial chart sheets, pen, coffee mug, and laptop displaying bar graphs",
             "curriculumDescription": "The Commerce stream prepares students for modern trade, financial literacy, accountancy, economics, and commercial operations, building foundational competence for professional careers.",
             "subjectsGridId": "commerce-subjects",
             "subjectGroups": [
@@ -143,6 +151,8 @@ window.FAJANDAR_ACADEMICS = {
             "homeStandards": "Class XI (FYJC) & Class XII (SYJC)",
             "homeCtaLabel": "Explore Science Curriculum →",
             "curriculumTitle": "Science Stream Curriculum (FYJC & SYJC)",
+            "curriculumImage": "assets/images/academics-curriculum-science.jpg",
+            "curriculumImageAlt": "Optical microscope beside Physics, Chemistry, and Biology textbooks, conical flask, and test tubes",
             "curriculumDescription": "The Science stream develops empirical inquiry, analytical methodology, and technical problem-solving through disciplined classroom instruction and dedicated laboratory experiments.",
             "subjectsGridId": "science-subjects",
             "subjectGroups": [
